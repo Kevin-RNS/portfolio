@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  INDEX.HTML — STRUCTURE SÉMANTIQUE DU PORTFOLIO DE KÉVIN ANATO
+  ----------------------------------------------------------------------------
+  Ce fichier ne contient AUCUNE donnée du CV, AUCUN style et AUCUN script inline.
+  • Les textes, projets, compétences, certificats et formations viennent de js/data.js
+  • Le HTML de chaque section est généré par js/render.js
+  • Les interactions (menu, filtres, copie de l'email) sont dans js/interactions.js
+  • Les styles sont dans css/variables.css, css/base.css et css/components.css
+  Chaque bloc ci-dessous est un conteneur vide identifié par un id.
+  ============================================================================
+-->
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0A0A0F" />
+    <meta name="color-scheme" content="dark" />
+    <!-- Le titre et la description sont complétés par js/render.js à partir de data.js -->
+    <title>Portfolio — Développeur Backend</title>
+    <meta name="description" content="Portfolio d'un développeur backend : Python (Django), PHP (Laravel), SQL et projets GitHub." />
+
+    <!-- Icône du site (asset séparé dans assets/) -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+    <!-- Feuilles de style : variables → base → composants -->
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+
+    <!-- Scripts chargés dans l'ordre : données → rendu → interactions -->
+    <script src="js/data.js" defer></script>
+    <script src="js/render.js" defer></script>
+    <script src="js/interactions.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Lien d'évitement pour la navigation au clavier -->
+    <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+    <!-- ============================================================
+         DÉCOR D'ARRIÈRE-PLAN (non interactif, masqué aux lecteurs d'écran)
+         Grille technique + halos + flux de données animés (CSS)
+         ============================================================ -->
+    <div class="site-backdrop" aria-hidden="true">
+      <div class="site-backdrop__grid"></div>
+      <div class="site-backdrop__glow site-backdrop__glow--blue"></div>
+      <div class="site-backdrop__glow site-backdrop__glow--red"></div>
+      <div class="site-backdrop__streams">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         EN-TÊTE FIXE
+         • #brand-slot  : logo / nom (généré par render.js)
+         • #primary-nav : liens et menu mobile (généré par render.js)
+         • barre de progression de lecture (animée par interactions.js)
+         ============================================================ -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <div id="brand-slot" class="brand-slot"></div>
+        <nav id="primary-nav" class="primary-nav" aria-label="Navigation principale"></nav>
+      </div>
+      <div class="scroll-progress" aria-hidden="true">
+        <span class="scroll-progress__bar" id="scroll-progress-bar"></span>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         CONTENU PRINCIPAL : 7 SECTIONS
+         Chaque section possède un conteneur vide qui sera rempli par render.js.
+         ============================================================ -->
+    <main id="contenu">
+      <!-- 00 — ACCUEIL / HERO : présentation et boutons d'action -->
+      <section id="accueil" class="section hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div id="hero-content" class="hero-content"></div>
+        </div>
+      </section>
+
+      <!-- 01 — À PROPOS : profil, atouts, langues, centres d'intérêt -->
+      <section id="a-propos" class="section about" aria-labelledby="about-title">
+        <div class="container" id="about-content"></div>
+      </section>
+
+      <!-- 02 — COMPÉTENCES & OUTILS : stack clée + 4 catégories -->
+      <section id="competences" class="section skills" aria-labelledby="skills-title">
+        <div class="container" id="skills-content"></div>
+      </section>
+
+      <!-- 03 — PROJETS GITHUB : filtres dynamiques + 5 cartes projet -->
+      <section id="projets" class="section projects" aria-labelledby="projects-title">
+        <div class="container" id="projects-content"></div>
+      </section>
+
+      <!-- 04 — CERTIFICATS : 4 cartes vérifiables générées depuis data.js -->
+      <section id="certificats" class="section certificates" aria-labelledby="certificates-title">
+        <div class="container" id="certificates-content"></div>
+      </section>
+
+      <!-- 05 — FORMATION : parcours académique sous forme de timeline -->
+      <section id="formation" class="section education" aria-labelledby="education-title">
+        <div class="container" id="education-content"></div>
+      </section>
+
+      <!-- 06 — CONTACT : email avec copie rapide, téléphone, localisation, réseaux -->
+      <section id="contact" class="section contact" aria-labelledby="contact-title">
+        <div class="container" id="contact-content"></div>
+      </section>
+    </main>
+
+    <!-- ============================================================
+         PIED DE PAGE (généré par render.js)
+         ============================================================ -->
+    <footer class="site-footer">
+      <div class="container footer-inner" id="footer-content"></div>
+    </footer>
+
+    <!-- ============================================================
+         RÉGION DES NOTIFICATIONS (toasts) — remplie par interactions.js
+         ============================================================ -->
+    <div
+      id="toast-region"
+      class="toast-region"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <!-- Message affiché uniquement si JavaScript est désactivé -->
+    <noscript>
+      <p class="noscript">
+        Ce portfolio affiche son contenu dynamiquement : activez JavaScript pour
+        consulter le profil, les projets et les moyens de contact.
+      </p>
+    </noscript>
+  </body>
+</html>
